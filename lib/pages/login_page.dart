@@ -1,11 +1,6 @@
 import 'package:flutter/material.dart';
+import '../routes.dart';
 import '../widgets/text_field.dart';
-import 'register_page.dart';
-import '../pages/home_page.dart';
-
-void main() {
-  runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: LoginPage()));
-}
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -29,10 +24,7 @@ class _LoginPageState extends State<LoginPage> {
   void _submit() {
     if (_formKey.currentState?.validate() ?? false) {
       FocusScope.of(context).unfocus();
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const HomePage()),
-      );
+      Navigator.pushReplacementNamed(context, Routes.home);
     }
   }
 
@@ -93,7 +85,7 @@ class _LoginPageState extends State<LoginPage> {
                     const Text('Нет аккаунта? '),
                     GestureDetector(
                       onTap: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterPage()));
+                        Navigator.pushNamed(context, Routes.register);
                       },
                       child: const Text('Зарегистрируйтесь', style: TextStyle(fontWeight: FontWeight.bold)),
                     ),
